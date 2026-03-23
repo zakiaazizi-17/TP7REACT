@@ -1,25 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import FormulaireAccueil from './JSXDemo';         // votre composant principal
+import ActionButton from './Button';               // le bouton
+import DataFetcher from './DataLoader';            // le chargeur de données
+import CounterWidget from './Counter';             // le compteur
+import WelcomeMessage from './Greeting';           // le message de bienvenue
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>TP7 REACT</h1>
+
+      {/* Bouton */}
+      <ActionButton text="Cliquez" onPress={() => alert('Cliqué !')} />
+
+      {/* Formulaire avec input */}
+      <FormulaireAccueil />
+
+      {/* Message de bienvenue personnalisé */}
+      <WelcomeMessage username="zakia" />
+
+      {/* Compteur */}
+      <CounterWidget />
+
+      {/* Liste dynamique */}
+      <DataFetcher>
+        {(data) => (
+          <ul>
+            {data.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
+      </DataFetcher>
     </div>
   );
 }
-
 export default App;
